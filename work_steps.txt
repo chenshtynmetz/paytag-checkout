@@ -1,12 +1,4 @@
-1. Build API manager that contain requests of the api methods
-2. Handle errors from the api in the API manager
-3. 	Make pressing S	anywhere on	the	system toggle a	checkout session against the machine:
-    activate GetItems and print the items in a loop
-4. Make the next pressing S anywhere to stop the loop and activate Neutralize
-
-  Improved plan
-
-  1. On startup: call GET /info → verify reader_status and neutralizer_status are true; exit with clear message if not.
+ 1. On startup: call GET /info → verify reader_status and neutralizer_status are true; exit with clear message if not.
 
   2. API layer (ApiClient class):
      - get_info() → GET /info

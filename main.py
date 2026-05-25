@@ -1,9 +1,8 @@
 import sys
 import threading
-import time
 import uuid
 import keyboard
-from api_client import ApiClient
+from api_client import ApiClient, TIMEOUT
 
 POLL_INTERVAL = 0.5
 
@@ -57,7 +56,7 @@ class Session:
     def stop(self):
         self._stop_event.set()
         if self._thread:
-            self._thread.join()
+            self._thread.join(timeout=TIMEOUT + 1)
         self.active = False
 
     def _poll_loop(self):
@@ -147,7 +146,10 @@ def main():
     try:
         keyboard.wait()
     except KeyboardInterrupt:
-        session.stop()
+        pass
+    finally:
+        if session.active:
+            session.stop()
         keyboard.unhook_all()
         print("\nExiting.")
         sys.exit(0)

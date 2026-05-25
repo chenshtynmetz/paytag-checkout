@@ -1,0 +1,38 @@
+1. Build API manager that contain requests of the api methods
+2. Handle errors from the api in the API manager
+3. 	Make pressing S	anywhere on	the	system toggle a	checkout session against the machine:
+    activate GetItems and print the items in a loop
+4. Make the next pressing S anywhere to stop the loop and activate Neutralize
+
+  Improved plan
+
+  1. On startup: call GET /info → verify reader_status and neutralizer_status are true; exit with clear message if not.
+
+  2. API layer (ApiClient class):
+     - get_info() → GET /info
+     - get_items(transaction_number) → POST /partner/GetItems
+     - neutralize(transaction_number, items) → POST /partner/Neutralize
+     - All methods handle network errors (timeout, ConnectionError) and return a structured result (success/error)
+     - Parse ErrorCode in responses: 0=ok, 4=reader disconnected, 8=neutralizer disconnected, 17=partial neutralization
+
+  3. Session state:
+     - seen_rfids: set() — reset on each new session for deduplication
+     - accumulated_items: list — items to send to Neutralize
+     - transaction_number: generated fresh each session (e.g. uuid or timestamp-based)
+
+  4. Hotkey (keyboard library, non-suppressing):
+     - S pressed while idle → start session: spawn polling thread
+     - S pressed while active → stop polling thread, call Neutralize, print results, return to idle
+
+  5. Polling thread (e.g. every 0.5s):
+     - Call get_items(transaction_number)
+     - On ErrorCode 4: print error, end session cleanly
+     - On network error: print error, end session cleanly
+     - On success: for each item in Items — if RFID not in seen_rfids, print it and add to accumulated_items
+
+  6. On second S (end session):
+     - If accumulated_items is empty: print "Session ended — no items scanned"
+     - Else: call neutralize() → print succeeded items and any FailedRFItems separately
+     - Reset state, go back to listening
+
+  7. Ctrl+C handler: unhook keyboard, stop polling thread, exit cleanly (no traceback)

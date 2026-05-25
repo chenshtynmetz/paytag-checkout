@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>PayTag Developer Skill Test</title>
+  <style>
+    :root {
+      --text: #1f2328;
+      --muted: #57606a;
+      --rule: #d0d7de;
+      --code-bg: #f0f3f6;
+      --link: #0969da;
+      --hl: #C2185B;
+      --brand-navy: #164879;
+      --brand-magenta: #FF0079;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
+      color: var(--text);
+      line-height: 1.55;
+      background: #fff;
+    }
+
+    body {
+      font-size: 12.5pt;
+      padding: 14mm 0;
+    }
+
+    @page {
+      size: A4;
+      margin: 14mm 18mm 14mm 18mm;
+    }
+
+    @media print {
+      body {
+        font-size: 11pt;
+        padding: 0;
+      }
+    }
+
+    .page-header {
+      max-width: 180mm;
+      margin: 0 auto 6mm;
+      text-align: center;
+    }
+
+    .page-header svg {
+      height: 34mm;
+      width: auto;
+      display: inline-block;
+    }
+
+    @media print {
+      .page-header svg {
+        height: 26mm;
+      }
+    }
+
+    main {
+      max-width: 180mm;
+      margin: 0 auto;
+      padding: 0 6mm 4mm;
+    }
+
+    .doc-title {
+      text-align: center;
+      font-size: 24pt;
+      font-weight: 700;
+      margin: 0 0 8mm;
+      letter-spacing: 0.2pt;
+    }
+
+    @media print {
+      .doc-title {
+        font-size: 20pt;
+        margin-bottom: 10mm;
+      }
+    }
+
+    h2 {
+      font-size: 16pt;
+      font-weight: 700;
+      margin: 6mm 0 2mm;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-size: 13pt;
+      font-weight: 700;
+      margin: 4mm 0 1.5mm;
+      page-break-after: avoid;
+    }
+
+    @media print {
+      h2 { font-size: 13.5pt; margin: 7mm 0 2mm; }
+      h3 { font-size: 11.5pt; margin: 5mm 0 1.5mm; }
+    }
+
+    p {
+      margin: 1.5mm 0;
+    }
+
+    ol,
+    ul {
+      margin: 1.5mm 0 2mm 6mm;
+      padding: 0;
+    }
+
+    ol>li,
+    ul>li {
+      margin: 0.8mm 0;
+    }
+
+    ol ol {
+      list-style-type: lower-alpha;
+      margin: 1mm 0 1mm 6mm;
+    }
+
+    ul {
+      list-style: disc;
+    }
+
+    code {
+      font-family: Consolas, "SFMono-Regular", "Liberation Mono", monospace;
+      background: var(--code-bg);
+      padding: 0 3pt;
+      border-radius: 3pt;
+      font-size: 0.92em;
+    }
+
+    pre {
+      background: var(--code-bg);
+      padding: 3mm 4mm;
+      border-radius: 4pt;
+      margin: 1.5mm 0 2.5mm;
+      font-size: 11pt;
+      line-height: 1.45;
+      overflow-x: auto;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    @media print {
+      pre { font-size: 9.5pt; }
+    }
+
+    pre code {
+      background: transparent;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    table {
+      border-collapse: collapse;
+      margin: 2mm 0 3mm;
+      font-size: 12pt;
+      width: 100%;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    @media print {
+      table { font-size: 10.5pt; }
+    }
+
+    th, td {
+      text-align: left;
+      padding: 1.8mm 3mm;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 700;
+      border-bottom: 1.5px solid var(--text);
+    }
+
+    .hl {
+      color: var(--hl);
+      font-weight: 700;
+    }
+
+    .note-label {
+      font-weight: 700;
+      text-decoration: underline;
+      margin: 4mm 0 1mm;
+      font-size: 13pt;
+    }
+
+    @media print {
+      .note-label { font-size: 11.5pt; }
+    }
+
+    ul.checklist {
+      list-style: none;
+      margin-left: 0;
+    }
+
+    ul.checklist li {
+      padding-left: 7mm;
+      position: relative;
+    }
+
+    ul.checklist li::before {
+      content: "☐";
+      position: absolute;
+      left: 0;
+      color: var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="page-header">
+    <svg width="180" height="120" viewBox="8 9 49 38" xmlns="http://www.w3.org/2000/svg" aria-label="Paytag logo">
+      <g>
+        <path
+          d="M27.7676 12.4036C27.7676 12.4036 27.7682 12.4029 27.7685 12.4026C28.0209 12.1534 28.3142 11.9609 28.6414 11.83C28.9573 11.7033 29.2917 11.6391 29.6349 11.6391C29.9781 11.6391 30.3125 11.7033 30.6285 11.83C30.955 11.9606 31.2483 12.1531 31.5003 12.4017L32.0929 11.8164C30.7348 10.476 28.5337 10.4763 27.1763 11.8173C27.1763 11.8173 27.1756 11.818 27.1753 11.8183L27.7679 12.4036H27.7676Z"
+          fill="#FF0079" />
+        <path
+          d="M29.0335 13.652C29.0335 13.652 29.0329 13.6526 29.0325 13.6529L29.633 14.246L30.2351 13.6513C29.903 13.3243 29.3653 13.3243 29.0332 13.6523L29.0335 13.652Z"
+          fill="#FF0079" />
+        <path
+          d="M28.0974 12.7274C28.0974 12.7274 28.0967 12.728 28.0964 12.7283L28.689 13.3136C28.689 13.3136 28.6896 13.313 28.69 13.3126C28.9423 13.0634 29.278 12.926 29.635 12.926C29.992 12.926 30.3266 13.0631 30.579 13.3117L31.1716 12.7264C30.3224 11.8887 28.9465 11.889 28.0977 12.7274H28.0974Z"
+          fill="#FF0079" />
+        <path
+          d="M26.5053 22.237H27.0953C27.3902 22.237 27.6856 22.2396 27.9805 22.235C28.0586 22.2337 28.1128 22.2587 28.1699 22.3099C28.5836 22.6797 29.0722 22.8809 29.629 22.879C30.7237 22.8748 31.5446 22.121 31.7491 21.1902C31.8203 20.8662 31.7927 20.5388 31.7979 20.208C31.7402 20.2125 31.713 20.2478 31.6801 20.2708C31.1099 20.6743 30.4763 20.8905 29.7737 20.9222C28.1062 20.998 26.5637 19.8515 26.2169 18.154C26.1752 17.9498 26.1545 17.7427 26.1549 17.5334C26.1562 16.4834 26.1555 15.4337 26.1555 14.3837C26.1555 14.3672 26.1552 14.3503 26.1555 14.3338C26.1578 14.2434 26.1581 14.2411 26.2444 14.2411C26.6237 14.2401 27.0034 14.2418 27.3827 14.2398C27.4454 14.2398 27.4782 14.2547 27.4716 14.3231C27.4674 14.3685 27.471 14.4148 27.471 14.4605C27.471 15.4645 27.4772 16.4688 27.4693 17.4728C27.4614 18.467 28.1656 19.3641 29.1677 19.5747C30.4352 19.8411 31.5341 19.0102 31.7533 17.9093C31.7835 17.7576 31.7986 17.605 31.7983 17.4501C31.7973 16.4461 31.7979 15.4418 31.7979 14.4378C31.7979 14.4129 31.7979 14.3879 31.7979 14.363C31.7973 14.2278 31.7956 14.2408 31.921 14.2408C32.2836 14.2408 32.6461 14.2405 33.0087 14.2408C33.1118 14.2408 33.1131 14.2424 33.1134 14.3438C33.1141 14.8811 33.1134 15.4188 33.1134 15.9561C33.1134 17.5518 33.1134 19.1476 33.1134 20.743C33.1134 22.2918 32.0506 23.661 30.5363 24.0628C28.983 24.475 27.3279 23.7679 26.567 22.3673C26.5476 22.3313 26.5315 22.2937 26.5046 22.237H26.5053Z"
+          fill="#164879" />
+        <path
+          d="M37.3275 19.3482C37.3551 19.3582 37.3679 19.3806 37.3823 19.401C37.5999 19.7131 37.8177 20.0248 38.0346 20.3372C38.0888 20.4153 38.0888 20.4179 38.0077 20.4682C37.6553 20.6866 37.273 20.8162 36.8566 20.8454C36.4918 20.871 36.1423 20.8143 35.8132 20.6558C35.2823 20.4004 34.967 19.9717 34.8147 19.4175C34.756 19.2036 34.7327 18.9849 34.733 18.7629C34.734 17.7508 34.7334 16.7384 34.7334 15.7263C34.7334 15.7014 34.7334 15.6764 34.7334 15.6515C34.732 15.5439 34.732 15.5432 34.6215 15.5426C34.4823 15.5419 34.3432 15.5409 34.2041 15.5429C34.1516 15.5435 34.1293 15.5273 34.1293 15.4719C34.1309 15.0847 34.1309 14.6971 34.1293 14.3098C34.1293 14.2534 34.1539 14.2391 34.2057 14.2398C34.3491 14.2417 34.4925 14.2414 34.6356 14.2398C34.7311 14.2391 34.7327 14.2375 34.7327 14.1422C34.7334 13.5923 34.7327 13.0427 34.7334 12.4927C34.7334 12.3158 34.714 12.3388 34.8859 12.3381C35.2314 12.3372 35.5773 12.3375 35.9228 12.3381C36.0475 12.3381 36.0481 12.3388 36.0485 12.458C36.0485 12.9953 36.0485 13.5327 36.0485 14.07C36.0485 14.0949 36.0481 14.1199 36.0485 14.1448C36.0504 14.2378 36.0508 14.2395 36.1476 14.2395C36.6197 14.2401 37.0919 14.2395 37.5641 14.2395C37.5936 14.2395 37.6231 14.2404 37.6527 14.2395C37.6937 14.2382 37.716 14.2547 37.715 14.2975C37.7144 14.3266 37.715 14.3558 37.715 14.385C37.715 14.7223 37.7154 15.0597 37.715 15.3971C37.715 15.5578 37.7304 15.5409 37.5631 15.5413C37.108 15.5419 36.6526 15.5413 36.1971 15.5413C36.1676 15.5413 36.1381 15.5426 36.1085 15.5413C36.0655 15.5393 36.0468 15.5588 36.0481 15.6006C36.0491 15.6297 36.0481 15.6589 36.0481 15.6881C36.0481 16.6963 36.0481 17.7041 36.0481 18.7123C36.0481 18.8627 36.0541 19.0118 36.1026 19.1563C36.182 19.3926 36.3517 19.5147 36.5974 19.5384C36.8412 19.5621 37.0647 19.4982 37.2734 19.3764C37.2914 19.3657 37.3101 19.3563 37.3268 19.3469L37.3275 19.3482Z"
+          fill="#164879" />
+        <path
+          d="M52.5374 16.6995C52.1345 15.0393 50.5313 13.87 48.7371 14.0833C47.9378 14.1782 47.2464 14.5049 46.6879 15.0727C45.8364 15.9389 45.5146 16.9795 45.7413 18.1692C46.0205 19.6359 47.3169 20.8661 49.0212 20.9335C49.8176 20.965 50.5437 20.7423 51.1937 20.2831C51.2269 20.2598 51.2603 20.2368 51.2909 20.2157C51.3207 20.2358 51.3132 20.2582 51.3135 20.2773C51.3138 20.4565 51.3168 20.6357 51.3125 20.8146C51.302 21.2336 51.179 21.6196 50.9325 21.9602C50.4587 22.6145 49.8077 22.9246 48.9969 22.8806C48.5011 22.8537 48.067 22.6576 47.6995 22.3271C47.6313 22.2655 47.565 22.2399 47.4748 22.2438C47.3317 22.2499 47.1883 22.2454 47.0449 22.2454H46.0382C46.0409 22.3092 46.0714 22.3455 46.0927 22.3851C46.8011 23.6775 48.3312 24.4293 49.8586 24.1182C51.4497 23.7941 52.6283 22.3834 52.6299 20.778C52.6313 19.67 52.6299 18.5616 52.6303 17.4536C52.6303 17.1983 52.5981 16.9468 52.5381 16.6992L52.5374 16.6995ZM49.1453 19.6207C48.047 19.6415 46.9878 18.7441 46.9878 17.4815C46.9878 16.3667 47.8748 15.3553 49.1443 15.3504C50.4338 15.3455 51.3201 16.3868 51.3148 17.4928C51.3092 18.711 50.2832 19.645 49.1453 19.6204V19.6207Z"
+          fill="#164879" />
+        <path
+          d="M17.3093 17.0541C17.2092 16.2737 16.8788 15.5993 16.3085 15.0555C15.4052 14.1945 14.322 13.8843 13.0965 14.1442C11.5815 14.4657 10.3963 15.7886 10.3809 17.4384C10.3609 19.5634 10.376 21.6883 10.3763 23.8133C10.3763 23.9303 10.3773 23.9313 10.4928 23.9316C10.8554 23.9322 11.2179 23.9322 11.5805 23.9316C11.6901 23.9316 11.6905 23.9303 11.6918 23.822C11.6918 23.7971 11.6918 23.7721 11.6918 23.7472V20.1872C11.7584 20.2336 11.8027 20.2644 11.8473 20.2948C12.6732 20.861 13.5847 21.0522 14.5648 20.8535C16.3239 20.497 17.5416 18.8608 17.3096 17.0538L17.3093 17.0541ZM13.8508 19.6207C12.7818 19.6408 11.7016 18.7846 11.6954 17.4929C11.6898 16.3175 12.6246 15.352 13.8521 15.3507C15.1948 15.3491 16.0342 16.451 16.0224 17.5058C16.0092 18.6764 15.0098 19.6451 13.8508 19.6207Z"
+          fill="#164879" />
+        <path
+          d="M45.006 20.6665C45.0033 20.6419 45.0056 20.6166 45.0056 20.5917C45.0056 19.5585 45.007 18.525 45.0047 17.4919C45.004 17.2038 44.9659 16.9193 44.8934 16.6396C44.4721 15.0202 42.8879 13.8717 41.1082 14.0836C40.3043 14.1792 39.6113 14.5098 39.0502 15.0824C38.2203 15.9292 37.9017 16.9471 38.1012 18.1099C38.3575 19.6039 39.6684 20.8723 41.4074 20.9345C42.2041 20.9631 42.9293 20.7375 43.5773 20.2747C43.6068 20.2537 43.6311 20.2219 43.6899 20.218C43.6899 20.3713 43.6928 20.5168 43.6886 20.662C43.6866 20.7275 43.7099 20.7482 43.7752 20.7472C43.9734 20.744 44.1716 20.7463 44.3697 20.7463C44.5551 20.7463 44.7409 20.7446 44.9262 20.7469C44.986 20.7475 45.0125 20.7271 45.006 20.6669V20.6665ZM41.5216 19.6207C40.3496 19.6402 39.3606 18.6608 39.3589 17.4861C39.3573 16.4442 40.1891 15.3524 41.5242 15.3504C42.7498 15.3488 43.6899 16.3119 43.6859 17.4883C43.6813 18.8041 42.5762 19.647 41.5216 19.6204V19.6207Z"
+          fill="#164879" />
+        <path
+          d="M24.9752 20.6643C24.9716 20.6354 24.9746 20.606 24.9746 20.5768C24.9746 19.5521 24.9732 18.5273 24.9752 17.5026C24.9762 16.9468 24.8499 16.4218 24.5923 15.9283C23.894 14.5915 22.3939 13.8143 20.8192 14.1235C18.9223 14.4959 17.7099 16.3129 18.083 18.1699C18.377 19.6341 19.6616 20.8662 21.3658 20.9333C22.1668 20.965 22.8962 20.7401 23.5482 20.2757C23.5777 20.2547 23.6023 20.2242 23.6588 20.2164C23.6588 20.3684 23.6578 20.5097 23.6591 20.6513C23.6598 20.7417 23.6614 20.7447 23.7484 20.7447C24.1277 20.7456 24.507 20.7443 24.8866 20.746C24.948 20.746 24.9841 20.7333 24.9752 20.6636V20.6643ZM21.4984 19.6208C20.3949 19.6451 19.3374 18.7464 19.3331 17.4893C19.3292 16.3664 20.2253 15.3511 21.4941 15.3504C22.7892 15.3498 23.6617 16.3927 23.6598 17.4851C23.6578 18.7179 22.6222 19.6422 21.4981 19.6204L21.4984 19.6208Z"
+          fill="#164879" />
+      </g>
+      <text x="10" y="32" font-family="Arial, Helvetica, sans-serif" font-size="3.2" font-weight="700"
+        letter-spacing="0.15">
+        <tspan fill="#164879">Shopping </tspan>
+        <tspan fill="#FF0079">Made </tspan>
+        <tspan fill="#164879">Effortless</tspan>
+      </text>
+    </svg>
+  </header>
+
+  <main>
+
+    <h1 class="doc-title">Developer Skill Test</h1>
+
+    <h2>1. Introduction</h2>
+    <p>Hi, and thank you for your interest in joining our team!</p>
+    <p>
+      This task is an opportunity for you to showcase your habits of work,
+      your way of thinking about a small problem against a real device, and
+      how cleanly you can deliver a working tool against an API you're seeing
+      for the first time.
+    </p>
+    <p>The session goes as follows:</p>
+    <ol>
+      <li>You'll work on-site at our office, with a live PayTag machine in front of you.</li>
+      <li>You have ~1 hour at the bench to complete the task.</li>
+      <li>We're available throughout to answer questions about the API or the hardware.</li>
+      <li>After the session, you'll walk us through your code, the design choices you made, and the alternatives you considered.</li>
+    </ol>
+
+    <h2>2. Summary</h2>
+    <p>
+      As a <span class="hl">PayTag Developer</span>, you'll be writing code
+      that talks to our self-checkout machines. The machine scans the
+      <strong>RFID</strong> tags on items dropped into it, the POS rings the
+      basket up, and once payment is confirmed the machine
+      <strong>neutralizes</strong> the security tags so the items can pass
+      through the gate.
+    </p>
+    <p>
+      In production, your code would run as part of the POS integration,
+      talking to the machine over the store's local network. For this
+      exercise you'll be running against a <span class="hl">live test
+      machine</span> on our bench — no production rig required.
+    </p>
+
+    <h3>2.1 Composition of the System</h3>
+    <ul>
+      <li><strong>PayTag Machine:</strong> A self-checkout terminal exposing a JSON HTTP REST API over the local network. Hosts an RFID reader and a neutralizer.</li>
+      <li><strong>API:</strong> Three endpoints — a health check, an item-scan call, and a neutralize call. JSON in both directions, no auth, no TLS. Same public contract as production.</li>
+      <li><strong>Your Environment:</strong> A laptop on the same network as the machine, with Python and Postman installed.</li>
+    </ul>
+
+    <h3>2.2 What's Already Set Up</h3>
+    <ul>
+      <li>A PayTag simulator is provided with this brief; get it running on your laptop so it's reachable at <code>localhost:8765</code> — no firmware updates, no driver installs, nothing to configure on the device.</li>
+      <li>The API endpoints are stable and documented in the API Reference below. JSON request and response shapes are fixed; error codes are a documented numeric enum.</li>
+      <li>A Postman collection (<code>Task_Postman_Collection.json</code>) is provided with <code>host</code> and <code>port</code> pre-filled. Each endpoint has a working example request and example responses for both success and error paths.</li>
+      <li>Tagged items are on hand to place on the antenna, including at least one <code>IsHardTag</code> item if you choose to handle that follow-up.</li>
+      <li>For the global hotkey, Python's <code>keyboard</code> library is the simplest path on Windows. <code>pynput</code> and raw Win32 hooks via <code>ctypes</code> also work — none are pre-installed; pick what fits.</li>
+    </ul>
+
+    <h3>2.3 App Flow</h3>
+    <ol>
+      <li>The script launches; it calls <code>GET /info</code> to confirm the machine is online and both hardware components — reader and neutralizer — report connected.</li>
+      <li>The user presses <span class="hl">S</span> anywhere on the system (e.g. while focused on a POS field in another app) — a checkout session <strong>starts</strong>: the script polls <code>POST /partner/GetItems</code> on a short interval and prints items as they appear on the antenna.</li>
+      <li>Pressing <span class="hl">S</span> again <strong>ends the session</strong>: the script stops polling and calls <code>POST /partner/Neutralize</code> on the accumulated items; success and any failures are reported clearly.</li>
+      <li>The script keeps listening for <span class="hl">S</span> — the next press starts a fresh session with a new transaction number.</li>
+      <li><code>Ctrl+C</code> exits the script cleanly.</li>
+    </ol>
+
+    <h2>3. Your Task</h2>
+    <p>
+      Before writing any code, drive the API end-to-end from Postman so you
+      know what the wire looks like — import
+      <code>Task_Postman_Collection.json</code>, run <code>GET /info</code>,
+      then <code>POST /partner/GetItems</code>, then
+      <code>POST /partner/Neutralize</code> with the items from the previous
+      step. The collection's <code>host</code> and <code>port</code> are
+      already set.
+    </p>
+    <ol>
+      <li>Make pressing <span class="hl">S</span> anywhere on the system toggle a checkout session against the machine — the first press starts polling <code>GetItems</code> and prints scanned items live; the second press stops polling and calls <code>Neutralize</code> on the accumulated set.</li>
+      <li>
+        <strong>Plan in writing before coding</strong>: which endpoints you'll
+        call and in what order, where the hotkey logic lives, how you'll
+        cover each error path, what the terminal output will look like, and
+        which alternatives you considered.
+      </li>
+      <li>
+        <span class="hl">Read the wire, not the wrapper.</span> The Postman
+        collection's example responses contain at least two cases that look
+        like one thing on the surface but mean another underneath. Find them,
+        handle them sensibly, and be ready to walk us through what you
+        noticed.
+      </li>
+      <li>Commit at logical checkpoints — small, named commits beat one giant "done" commit.</li>
+    </ol>
+
+    <h3>API Reference</h3>
+
+    <p><strong>1. <code>GET /info</code></strong> — health check. Returns the machine's version and the status of each hardware component.</p>
+    <p>Response:</p>
+    <pre><code>{
+  "version": "3.6.31",
+  "machine_status": {
+    "reader_status": true,
+    "neutralizer_status": true,
+    "all_connected": true
+  }
+}</code></pre>
+
+    <p><strong>2. <code>POST /partner/GetItems</code></strong> — read items currently on the antenna.</p>
+    <p>Request:</p>
+    <pre><code>{
+  "TransactionNumber": "P01112340"
+}</code></pre>
+    <p>Response:</p>
+    <pre><code>{
+  "TransactionNumber": "P01112340",
+  "Items": [
+    {
+      "Barcode": "7290000000001",
+      "RFID": "E200001B0000000000000001",
+      "IsHardTag": false
+    }
+  ],
+  "ErrorCode": 0,
+  "ErrorMessage": null
+}</code></pre>
+
+    <p><strong>3. <code>POST /partner/Neutralize</code></strong> — deactivate the security tags on the items provided. Build the <code>Items</code> list from the <code>Barcode</code> and <code>RFID</code> values returned by <code>GetItems</code>.</p>
+    <p>Request:</p>
+    <pre><code>{
+  "TransactionNumber": "P01112340",
+  "Items": [
+    {
+      "Barcode": "7290000000001",
+      "RFID": "E200001B0000000000000001"
+    }
+  ]
+}</code></pre>
+    <p>Response:</p>
+    <pre><code>{
+  "TransactionNumber": "P01112340",
+  "NeutralizedRFItems": [
+    {
+      "Barcode": "7290000000001",
+      "RFID": "E200001B0000000000000001",
+      "IsHardTag": false
+    }
+  ],
+  "FailedRFItems": [],
+  "ErrorCode": 0,
+  "ErrorMessage": null
+}</code></pre>
+
+    <h3>Error Codes</h3>
+    <table>
+      <thead>
+        <tr><th>Code</th><th>Name</th><th>Meaning</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0</td><td>None</td><td>Success</td></tr>
+        <tr><td>1</td><td>GeneralError</td><td>General error</td></tr>
+        <tr><td>4</td><td>ReaderNotConnected</td><td>RFID reader is disconnected</td></tr>
+        <tr><td>8</td><td>NeutralizerNotConnected</td><td>Neutralizer is disconnected</td></tr>
+        <tr><td>17</td><td>NotAllTagsNeutralized</td><td>Some items failed neutralization</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Behaviors to Preserve</h3>
+    <p>Before declaring the task done, verify each of these works exactly as described — or be ready to explain how your script would respond:</p>
+    <ul class="checklist">
+      <li><strong>Healthy session</strong> — pressing <code>S</code> starts polling; items on the antenna appear in the terminal; pressing <code>S</code> again neutralizes them and the script reports success.</li>
+      <li><strong>Empty session</strong> — pressing <code>S</code> with nothing on the antenna polls quietly; the second press says so clearly and skips <code>Neutralize</code> (or sends it empty, your call — be ready to defend it).</li>
+      <li><strong>Reader disconnected</strong> — <code>ErrorCode 4</code> from <code>GetItems</code>; the script surfaces the error and ends the session cleanly without crashing the hotkey loop.</li>
+      <li><strong>Partial neutralization</strong> — <code>ErrorCode 17</code> with non-empty <code>FailedRFItems</code>; the script distinguishes succeeded vs failed items.</li>
+      <li><strong>Network failure</strong> — machine unreachable or request times out; the script says what failed and where, and remains responsive to the next <code>S</code>.</li>
+      <li><strong>Clean exit</strong> — <code>Ctrl+C</code> stops the script cleanly: hotkey is unhooked, no orphaned threads, no traceback noise.</li>
+      <li>Typing <span class="hl">S</span> into Notepad, your terminal, or any other field still produces an <code>s</code> — your hotkey must not swallow the keystroke.</li>
+    </ul>
+
+    <p class="note-label">Notes:</p>
+    <ol>
+      <li>The code needs to be clean, structured, and easy to follow.</li>
+      <li>Suggested time budget: <strong>~1 hour of focused work</strong> — ~10 min in Postman + reading the brief, ~35 min on the main script, ~15 min on edge cases or one follow-up of your choice.</li>
+      <li><strong>Setup:</strong> <code>pip install requests</code> (or any HTTP library you prefer).</li>
+      <li>Feel free to use an AI assistant — but be ready to defend every line you commit. If we ask, you should be able to walk us through any choice the AI made for you.</li>
+      <li>
+        Too easy? Pick <strong>one</strong> of the follow-ups below — implement it
+        if there's time, otherwise come ready to design it out loud:
+        <ol>
+          <li><span class="hl">Configurable toggle key</span> — move the hardcoded <code>S</code> into a small config file (e.g. <code>config.json</code>) or a CLI flag, defaulting to <code>S</code> if missing or unparseable.</li>
+          <li><span class="hl">Hard-tag awareness</span> — the response includes an <code>IsHardTag</code> field; surface those items distinctly in your output. Hard tags need physical removal, not electronic neutralization.</li>
+          <li><span class="hl">Per-session deduplication</span> — since the script polls <code>GetItems</code>, each RFID will return on every poll; show each item at most once per session and reset on the next press of <code>S</code>.</li>
+          <li><span class="hl">Auto-recover on disconnect</span> — watch for <code>ErrorCode 4</code> (<code>ReaderNotConnected</code>) mid-session and retry with backoff before aborting. The machine on the bench stays connected, so this is mostly a design conversation.</li>
+        </ol>
+      </li>
+    </ol>
+
+    <h2>4. Material Provided</h2>
+    <ol>
+      <li>The <strong>Postman collection</strong> — <code>Task_Postman_Collection.json</code>, with host and port preconfigured.</li>
+      <li>The <strong>PayTag simulator</strong> — provided as <code>paytag-demo-api.tar.gz</code>; get it running on your laptop so the API is reachable at <code>localhost:8765</code>. Tagged items are baked in.</li>
+      <li>This <strong>brief</strong> — the document you're reading.</li>
+    </ol>
+
+  </main>
+
+</body>
+
+</html>

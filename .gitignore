@@ -1,0 +1,6 @@
+*.zip
+*.tar.gz
+*.gz
+__pycache__/
+*.pyc
+.idea/

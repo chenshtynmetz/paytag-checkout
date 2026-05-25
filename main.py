@@ -80,6 +80,51 @@ class Session:
             self._stop_event.wait(POLL_INTERVAL)
 
 
+def neutralize_and_report(client: ApiClient, session: Session):
+    items = session.accumulated_items
+
+    if not items:
+        print("\n--- Session ended — no items scanned ---\n")
+        return
+
+    hard_tags = [i for i in items if i.get("IsHardTag")]
+    soft_tags = [i for i in items if not i.get("IsHardTag")]
+
+    if hard_tags:
+        print(f"\n[!] {len(hard_tags)} hard tag(s) require physical removal:")
+        for item in hard_tags:
+            print(f"    - {item['Barcode']}  RFID: {item['RFID']}")
+
+    if not soft_tags:
+        print("No soft tags to neutralize.")
+        print("--- Session ended ---\n")
+        return
+
+    print(f"\nNeutralizing {len(soft_tags)} item(s)...")
+    result = client.neutralize(session.transaction_number, soft_tags)
+
+    if not result.success:
+        print(f"[ERROR] Neutralize failed: {result.error}")
+        print("--- Session ended with errors ---\n")
+        return
+
+    data = result.data
+    neutralized = data.get("NeutralizedRFItems", [])
+    failed = data.get("FailedRFItems", [])
+
+    if neutralized:
+        print(f"  OK  {len(neutralized)} item(s) neutralized:")
+        for item in neutralized:
+            print(f"      - {item['Barcode']}  RFID: {item['RFID']}")
+    if failed:
+        print(f"  FAIL  {len(failed)} item(s) NOT neutralized:")
+        for item in failed:
+            print(f"      - {item['Barcode']}  RFID: {item['RFID']}")
+        print("--- Session ended with partial failure ---\n")
+    else:
+        print("--- Session complete ---\n")
+
+
 def main():
     client = ApiClient()
 
@@ -93,7 +138,9 @@ def main():
     def on_s():
         if not session.active:
             session.start()
-        # stopping + neutralize handled in next step
+        else:
+            session.stop()
+            neutralize_and_report(client, session)
 
     keyboard.add_hotkey("s", on_s, suppress=False)
 
